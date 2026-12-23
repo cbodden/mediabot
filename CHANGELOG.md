@@ -10,6 +10,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 
+## [0.3.2] - 2026-12-23
+
+### Security
+- serde_json 1.0.154 → 1.0.157, fixing RUSTSEC-2026-0649 (RawValue from a map skipped JSON validation),
+  RUSTSEC-2026-0650 (stack overflow parsing a `Value` from untrusted input) and RUSTSEC-2026-0659
+  (non-UTF-8 error message for a `bool` map key). mediabot parses JSON from the *arr/Tracearr APIs.
+
+### Changed
+- serde 1.0.230 and pin-project-lite 0.2.19, replacing yanked 1.0.229 / 0.2.18. No other dependency changes.
+
+
 ## [0.3.1] - 2026-11-27
 
 ### Fixed
@@ -96,7 +107,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   store as well as the built-in Mozilla roots
 
 
-[Unreleased]: https://github.com/cbodden/mediabot/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/cbodden/mediabot/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/cbodden/mediabot/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/cbodden/mediabot/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/cbodden/mediabot/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/cbodden/mediabot/compare/v0.1.1...v0.2.0
