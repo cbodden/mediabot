@@ -9,6 +9,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+
+## [0.3.3] - 2026-12-23
+
 ### Changed
 - TLS now uses rustls' aws-lc-rs crypto provider instead of the deprecated *ring* provider (deprecated in rustls
   0.23.48). Connections prefer the hybrid post-quantum key exchange X25519MLKEM768 when the server offers it
@@ -117,7 +120,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   store as well as the built-in Mozilla roots
 
 
-[Unreleased]: https://github.com/cbodden/mediabot/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/cbodden/mediabot/compare/v0.3.3...HEAD
+[0.3.3]: https://github.com/cbodden/mediabot/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/cbodden/mediabot/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/cbodden/mediabot/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/cbodden/mediabot/compare/v0.2.0...v0.3.0
