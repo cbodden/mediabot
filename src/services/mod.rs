@@ -129,6 +129,7 @@ impl Service {
             .get_mut(header::ACCEPT)
             .unwrap()
             .set_sensitive(false);
+        crate::tls::provider();
         let http = reqwest::Client::builder()
             .user_agent(concat!("mediabot/", env!("CARGO_PKG_VERSION")))
             .default_headers(headers)

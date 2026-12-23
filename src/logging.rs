@@ -130,6 +130,7 @@ pub fn init(
                 .to_string()
                 + "/";
             let url = url::Url::parse(&base).context("telemetry.loki.url")?;
+            crate::tls::provider(); // tracing-loki builds its own reqwest client
             let mut b = tracing_loki::builder()
                 .label("app", "mediabot")?
                 .extra_field("pid", std::process::id().to_string())?;

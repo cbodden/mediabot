@@ -238,7 +238,9 @@ async fn connect(cfg: &IrcConfig) -> Result<Box<dyn Io>> {
     }
     let mut roots = rustls::RootCertStore::empty();
     roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
-    let tls_cfg = rustls::ClientConfig::builder()
+    let tls_cfg = rustls::ClientConfig::builder_with_provider(crate::tls::provider())
+        .with_safe_default_protocol_versions()
+        .context("TLS protocol versions")?
         .with_root_certificates(roots)
         .with_no_client_auth();
     let name = rustls::pki_types::ServerName::try_from(cfg.server.clone())?;
