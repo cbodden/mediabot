@@ -130,6 +130,7 @@ pub async fn serve(app: AppState) -> Result<()> {
     let router = router(app);
     match (&cfg.tls_cert, &cfg.tls_key) {
         (Some(cert), Some(key)) => {
+            crate::tls::provider();
             let tls = axum_server::tls_rustls::RustlsConfig::from_pem_file(cert, key)
                 .await
                 .context("loading web TLS cert/key")?;

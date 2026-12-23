@@ -9,6 +9,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- TLS now uses rustls' aws-lc-rs crypto provider instead of the deprecated *ring* provider (deprecated in rustls
+  0.23.48). Connections prefer the hybrid post-quantum key exchange X25519MLKEM768 when the server offers it
+  (verified against a TLS 1.3 endpoint).
+- One provider serves every TLS user: reqwest (Sonarr/Radarr/... clients, and tracing-loki's Loki pusher), the IRC
+  connection and the web panel. Each one asks the new `tls::provider()` helper, which installs it once. The IRC
+  client passes it explicitly (`ClientConfig::builder_with_provider`), as rustls 0.23.49 asks.
+- All dependencies refreshed to their latest compatible releases (rustls 0.23.49, tokio 1.55.0, thiserror 2.0.24,
+  tracing 0.1.45, ...). *ring*, quinn and rand are no longer in the dependency tree.
+
 
 ## [0.3.2] - 2026-12-23
 

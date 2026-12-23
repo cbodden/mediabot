@@ -10,6 +10,7 @@ mod logging;
 mod metrics;
 mod poller;
 mod services;
+mod tls;
 mod web;
 
 use std::{collections::BTreeMap, collections::HashMap, path::PathBuf, sync::Arc};
@@ -57,9 +58,8 @@ async fn main() -> Result<()> {
         return Ok(());
     }
 
-    rustls::crypto::ring::default_provider()
-        .install_default()
-        .map_err(|_| anyhow::anyhow!("installing rustls crypto provider"))?;
+    // aws-lc-rs for every rustls user: reqwest (also inside tracing-loki), axum-server and irc.rs
+    tls::provider();
 
     let logs = logging::LogBuffer::new(1000);
     let loki_task = logging::init(&config.telemetry, logs.clone())?;
